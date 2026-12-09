@@ -1,0 +1,6 @@
+CREATE DATABASE league;
+GO
+USE league;
+GO
+CREATE SCHEMA raw;
+GO
