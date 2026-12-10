@@ -11,6 +11,7 @@ load_dotenv()
 key = os.getenv("RIOT_API_KEY")
 SQL_Pword = os.getenv('SQL_PASSWORD')
 
+
 conn = connect(f"Server=localhost;Database=league;UID=sa;PWD={SQL_Pword};Encrypt=yes;TrustServerCertificate=yes")
 cursor = conn.cursor()
 
@@ -18,7 +19,8 @@ def get_puuid(game_name, tag):
     response = requests.get(f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{game_name}/{tag}",
                            headers={"X-Riot-Token": key})
 
-    
+    response.raise_for_status()
+
     puuid = response.json().get("puuid")
 
     return puuid
@@ -26,6 +28,7 @@ def get_puuid(game_name, tag):
 def get_match_id(puuid):
     response = requests.get(f"https://americas.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids",
                             headers={"X-Riot-Token": key})
+    response.raise_for_status()
 
     return response.json()
 
@@ -33,6 +36,8 @@ def get_match(match_id):
     time.sleep(1.2)
     response = requests.get(f"https://americas.api.riotgames.com/lol/match/v5/matches/{match_id}",
                             headers={"X-Riot-Token": key})
+
+    response.raise_for_status()
         
     return response.text
 
