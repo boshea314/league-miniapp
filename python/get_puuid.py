@@ -52,7 +52,11 @@ for game_name, tag in players:
     match_ids = get_match_id(puuid)
     print(len(match_ids))
     for match_id in match_ids:
+        cursor.execute("SELECT 1 FROM raw.matches WHERE match_id = ?", [match_id])
+        if cursor.fetchone():
+            continue
         match_data = get_match(match_id)
+        time.sleep(1.2)
         print(match_id)
         cursor.execute(
             """IF NOT EXISTS (SELECT 1 FROM raw.matches WHERE match_id = ?) 
