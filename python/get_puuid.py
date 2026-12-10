@@ -1,16 +1,66 @@
+from wsgiref import headers
+
 from dotenv import load_dotenv
 import os
 import requests
+from mssql_python import connect
+import time
 
 
 load_dotenv()
 key = os.getenv("RIOT_API_KEY")
+SQL_Pword = os.getenv('SQL_PASSWORD')
 
-game_name = "Pale Breezy"
-tag = "Peezy"
+conn = connect(f"Server=localhost;Database=league;UID=sa;PWD={SQL_Pword};Encrypt=yes;TrustServerCertificate=yes")
+cursor = conn.cursor()
 
-response = requests.get(f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{game_name}/{tag}",
-                        headers={"X-Riot-Token": key})
+def get_puuid(game_name, tag):
+    response = requests.get(f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{game_name}/{tag}",
+                           headers={"X-Riot-Token": key})
 
-print (response.status_code)
-print (response.json())
+    
+    puuid = response.json().get("puuid")
+
+    return puuid
+
+def get_match_id(puuid):
+    response = requests.get(f"https://americas.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids",
+                            headers={"X-Riot-Token": key})
+
+    return response.json()
+
+def get_match(match_id):
+    time.sleep(1.2)
+    response = requests.get(f"https://americas.api.riotgames.com/lol/match/v5/matches/{match_id}",
+                            headers={"X-Riot-Token": key})
+        
+    return response.text
+
+
+players = [("Pale Breezy", "Peezy"), ("Text Input", "NA1"), ("Mogged Twin", "bad1")]
+
+
+for game_name, tag in players:
+    puuid = get_puuid(game_name, tag)
+    print (puuid)
+    cursor.execute(
+           """IF NOT EXISTS (SELECT 1 FROM raw.tracked_players WHERE puuid = ?)
+            INSERT INTO raw.tracked_players (puuid, game_name, tag) VALUES (?, ?, ?)""",
+            (puuid, puuid, game_name, tag)
+        )
+
+    match_ids = get_match_id(puuid)
+    print(len(match_ids))
+    for match_id in match_ids:
+        match_data = get_match(match_id)
+        print(match_id)
+        cursor.execute(
+            """IF NOT EXISTS (SELECT 1 FROM raw.matches WHERE match_id = ?) 
+            INSERT INTO raw.matches (match_id, match_data) VALUES (?, ?)""",
+            (match_id, match_id, match_data)    
+        )
+
+conn.commit()
+
+
+
