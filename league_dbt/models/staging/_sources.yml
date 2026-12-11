@@ -1,0 +1,7 @@
+sources:
+  - name: raw
+    database: league
+    schema: raw
+    tables:
+      - name: matches
+      - name: tracked_players

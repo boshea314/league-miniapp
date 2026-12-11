@@ -1,0 +1,44 @@
+[0m12:25:32.348941 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a9ba0b00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a8ed0c80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a77e5400>]}
+
+
+============================== 12:25:32.357820 | 59add394-6414-43a2-8299-c46fa005c3f8 ==============================
+[0m12:25:32.357820 [info ] [MainThread]: Running with dbt=1.12.8
+[0m12:25:32.359687 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'version_check': 'True', 'partial_parse': 'True', 'log_path': 'logs', 'no_print': 'None', 'invocation_command': 'dbt init league_dbt --skip-profile-setup', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'use_colors': 'True', 'cache_selected_only': 'False', 'debug': 'False', 'empty': 'None', 'quiet': 'False', 'introspect': 'True', 'use_experimental_parser': 'False', 'log_format': 'default', 'indirect_selection': 'eager', 'printer_width': '80', 'write_json': 'True', 'hints_enabled': 'True', 'target_path': 'None', 'static_parser': 'True', 'maximum_seed_size_mib': '1', 'warn_error': 'None', 'profiles_dir': '/home/brian/.dbt'}
+[0m12:25:32.406588 [debug] [MainThread]: Starter project path: /home/brian/league_miniapp/league-miniapp/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m12:25:32.418303 [info ] [MainThread]: Your new dbt project "league_dbt" was created!
+Initialized new project in /home/brian/league_miniapp/league-miniapp/league_dbt/league_dbt
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m12:25:32.426873 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.33967477, "process_in_blocks": "8", "process_kernel_time": 0.561801, "process_mem_max_rss": "107548", "process_out_blocks": "64", "process_user_time": 6.18282}
+[0m12:25:32.429042 [debug] [MainThread]: Command `dbt init` succeeded at 12:25:32.428602 after 0.34 seconds
+[0m12:25:32.430997 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a7c5d580>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a6f38980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77e6a8d8d040>]}
+[0m12:25:32.433005 [debug] [MainThread]: Flushing usage events
+[0m12:25:33.911111 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:02:54.460901 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e387226780>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e386f7e930>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e386f22e40>]}
+
+
+============================== 13:02:54.493008 | 4fb759f9-d86c-43ee-b2b7-bc8980d73aa8 ==============================
+[0m13:02:54.493008 [info ] [MainThread]: Running with dbt=1.12.8
+[0m13:02:54.498183 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'cache_selected_only': 'False', 'static_parser': 'True', 'quiet': 'False', 'profiles_dir': '/home/brian/.dbt', 'log_path': 'logs', 'target_path': 'None', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'introspect': 'True', 'warn_error': 'None', 'invocation_command': 'dbt run', 'printer_width': '80', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'log_format': 'default', 'hints_enabled': 'True', 'version_check': 'True', 'debug': 'False', 'empty': 'False', 'use_experimental_parser': 'False', 'maximum_seed_size_mib': '1'}
+[0m13:02:54.506697 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/brian/league_miniapp/league-miniapp/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m13:02:54.513822 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.42498678, "process_in_blocks": "80584", "process_kernel_time": 0.788213, "process_mem_max_rss": "107580", "process_out_blocks": "16", "process_user_time": 7.273884}
+[0m13:02:54.521295 [debug] [MainThread]: Command `dbt run` failed at 13:02:54.520485 after 0.43 seconds
+[0m13:02:54.524777 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e387226780>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e3876d45c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76e387ae0980>]}
+[0m13:02:54.528460 [debug] [MainThread]: Flushing usage events
+[0m13:02:55.746175 [debug] [MainThread]: An error was encountered while trying to flush usage events
