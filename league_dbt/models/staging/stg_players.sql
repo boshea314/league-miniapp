@@ -8,6 +8,7 @@ select stg_players.match_id,
     lists.deaths,
     lists.assists,
     lists.totalMinionsKilled,
+    lists.neutralMinionsKilled,
     lists.goldEarned,
     lists.totalDamageDealtToChampions,
     lists.visionScore
@@ -23,6 +24,7 @@ cross apply openjson(stg_players.match_data, '$.info.participants')
         deaths int '$.deaths' ,
         assists int '$.assists' ,
         totalMinionsKilled int '$.totalMinionsKilled' ,
+        neutralMinionsKilled int '$.neutralMinionsKilled',
         goldEarned int '$.goldEarned' ,
         totalDamageDealtToChampions int '$.totalDamageDealtToChampions' ,
         visionScore int '$.visionScore'
